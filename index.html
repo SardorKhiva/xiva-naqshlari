@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xiva naqshlari — yog‘och o‘ymakorligi</title>
+<meta name="description" content="Xiva naqshlari: Sapayevlar sulolasi ustaxonasi. Naqshli darvoza, ustun, eshik, minbar.">
+<meta name="theme-color" content="#1F8A9E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Xiva naqshlari">
+<meta property="og:description" content="Xiva naqshlari: Sapayevlar sulolasi ustaxonasi. Naqshli darvoza, ustun, eshik, minbar.">
+<meta property="og:url" content="https://sardorkhiva.github.io/xiva-naqshlari/">
+<meta property="og:image" content="https://sardorkhiva.github.io/xiva-naqshlari/assets/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="40" height="40"><span>Xiva naqshlari</span></a>
+  <!-- TAHRIR: til tugmasi kerak bo‘lmasa, quyidagi select elementini izohga oling -->
+  <select id="lang" aria-label="Til">
+    <option value="uz">O‘zbekcha</option><option value="uz-cyrl">Ўзбекча</option>
+    <option value="ru">Русский</option><option value="en">English</option><option value="tr">Türkçe</option>
+  </select>
+</header>
+<div class="orn" aria-hidden="true"></div>
+<main>
+  <!-- Galereya: kartalar js/app.js orqali data/items.json dan yasaladi -->
+  <section id="gallery" class="grid"></section>
+  <section class="blk"><h2 data-i18n="process"></h2><div id="process"></div></section>
+  <section class="blk"><h2 data-i18n="faq"></h2>
+    <!-- TAHRIR: savol-javoblar i18n.json da (q1/a1, q2/a2). Yangisini shu yerga nusxalab, q3/a3 qo‘shing -->
+    <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+    <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+  </section>
+  <section class="blk"><h2 data-i18n="contact"></h2><div id="cbtns" class="btns"></div>
+    <iframe id="map" loading="lazy" title="Xarita"></iframe></section>
+</main>
+<footer>© Xiva naqshlari, Sapayevlar sulolasi</footer>
+<button id="theme" aria-label="Kun / tun">◐</button>
+<!-- Lightbox: zoom (rasmni bosing), oldingi/keyingi, yuqori o‘ngda ✕ -->
+<div id="lb" hidden role="dialog" aria-modal="true">
+  <button id="lbx" class="nav" aria-label="Yopish">✕</button>
+  <button id="lbp" class="nav" aria-label="Oldingi">‹</button>
+  <div id="lbs"></div>
+  <button id="lbn" class="nav" aria-label="Keyingi">›</button>
+  <div id="lba" class="btns"></div>
+</div>
+<script src="config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
