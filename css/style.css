@@ -1,43 +1,330 @@
-/* Ranglar bitta joyda: kun (:root) va tun ([data-theme=dark]) */
-:root{--bg:#F6EEDC;--tx:#2B1D14;--ac:#1F8A9E;--wd:#8A5A2F;--gd:#C89B3C;--cd:#FFF8E8;--r:14px}
-[data-theme=dark]{--bg:#0F1C26;--tx:#F1E8D6;--ac:#3DB5C8;--wd:#C08A55;--gd:#D9B25B;--cd:#172A38}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Noto Sans",system-ui,sans-serif}
-/* TAHRIR: Noto shriftlarini fonts/ ga qo‘yib @font-face bilan ulash mumkin (README) */
-h2,h3,.brand{font-family:"Noto Serif",Georgia,serif}
-.top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}
-.brand{display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none;font-size:1.3rem;font-weight:700}
-select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--wd);background:var(--cd);color:var(--tx)}
-/* Naqsh chizig‘i: SVG maska + oltin rang; ochilganda chapdan o‘ngga "chizilib" chiqadi */
-.orn{height:18px;background:var(--gd);-webkit-mask:url(../assets/ornaments/border.svg) repeat-x center/auto 100%;mask:url(../assets/ornaments/border.svg) repeat-x center/auto 100%;animation:draw 1.8s ease-out both}
-@keyframes draw{from{clip-path:inset(0 100% 0 0)}}
-.grid{display:grid;gap:16px;padding:16px;max-width:1280px;margin:auto;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
-.card{position:relative;background:var(--cd);border-radius:var(--r);overflow:hidden;border:1px solid rgba(138,90,47,.3)}
-.card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;cursor:zoom-in;background:rgba(0,0,0,.1)}
-.star{position:absolute;top:8px;left:8px;background:var(--gd);color:#2B1D14;padding:0 9px;border-radius:99px}
-.info{padding:12px 14px 4px}.info h3{margin:0 0 4px;font-size:1.15rem}
-.meta{opacity:.8;font-size:.92rem}.price{font-size:.85rem;color:var(--wd)}
-.btns{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px 14px}
-.btn{flex:1;min-width:110px;text-align:center;padding:11px 12px;border-radius:10px;border:0;background:var(--ac);color:#fff;font:600 1rem/1.2 inherit;text-decoration:none;cursor:pointer}
-.btn.tg{background:#1C86C0}.btn.ig{background:#B02E7A}.btn.alt{background:var(--wd)}
-.blk{max-width:900px;margin:36px auto;padding:0 16px}.blk h2{color:var(--ac)}
-details{border-bottom:1px solid rgba(138,90,47,.35);padding:10px 0}summary{cursor:pointer;font-weight:600}
-#process{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-#process img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
-.yt{grid-column:1/-1;width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
-#map{width:100%;height:300px;border:0;border-radius:var(--r)}
-footer{text-align:center;padding:24px 16px 90px;opacity:.7}
-#theme{position:fixed;right:14px;bottom:14px;z-index:5;width:48px;height:48px;border-radius:50%;border:0;background:var(--gd);color:#2B1D14;font-size:1.4rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-/* Lightbox */
-#lb{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center}
-#lb[hidden]{display:none}
-#lbs{flex:1;width:100%;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center}
-#lbs img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
-#lbs.z{display:block}#lbs.z img{max-width:none;max-height:none;width:220%;cursor:zoom-out}
-#lbs iframe{width:100%;max-width:960px;aspect-ratio:16/9;border:0}
-.nav{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:1.5rem;cursor:pointer}
-#lbx{position:absolute;top:10px;right:10px;z-index:2}
-#lbp,#lbn{position:absolute;top:45%;z-index:2}#lbp{left:8px}#lbn{right:8px}
-#lba{width:100%;max-width:520px}
-:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ============================================================================
+ * STYLE.CSS — Xiva naqshlari. Toza CSS, kutubxonasiz.
+ * Mobile-first: avval telefon, keyin planshet va kompyuter uchun @media.
+ * BARCHA RANGLAR CSS O'ZGARUVCHILARDA — bitta joydan o'zgartiriladi:
+ *   kun rejimi : `:root { ... }`
+ *   tun rejimi : `[data-theme="dark"] { ... }`
+ * Xorazm naqshligi aksent sifatida (ramkalar, ajratgichlar, fon, logotip).
+ * Hamma matn izohlari o'zbek tilida. (TAHRIR belgisi — tahrirlash joyi.)
+ * ==========================================================================*/
+
+/* ---- Shriftlar (offline, fonts/ papkasida; Google Fonts EMAS) ---- */
+@font-face {
+  font-family: 'Noto Sans';            /* Asosiy matn shrifti. */
+  src: url('../fonts/NotoSans-Regular.ttf') format('truetype'); /* Lotin + kirill + turk. */
+  font-weight: 400;                    /* Oddiy. */
+  font-style: normal;                  /* To'g'ri. */
+  font-display: swap;                  /* Shrift yuklanguncha tizim shrifti, keyin almashadi. */
+}
+@font-face {
+  font-family: 'Noto Sans';            /* Qalin matn. */
+  src: url('../fonts/NotoSans-Bold.ttf') format('truetype'); /* Qalin variant. */
+  font-weight: 700;                    /* Qalin. */
+  font-style: normal;                  /* To'g'ri. */
+  font-display: swap;                  /* Almashish. */
+}
+@font-face {
+  font-family: 'Noto Serif';           /* Sarlavhalar shrifti. */
+  src: url('../fonts/NotoSerif-Regular.ttf') format('truetype'); /* Serif oddiy. */
+  font-weight: 400;                    /* Oddiy. */
+  font-style: normal;                  /* To'g'ri. */
+  font-display: swap;                  /* Almashish. */
+}
+@font-face {
+  font-family: 'Noto Serif';           /* Qalin sarlavha. */
+  src: url('../fonts/NotoSerif-Bold.ttf') format('truetype'); /* Serif qalin. */
+  font-weight: 700;                    /* Qalin. */
+  font-style: normal;                  /* To'g'ri. */
+  font-display: swap;                  /* Almashish. */
+}
+
+/* ---- Ranglar (TAHRIR: kun rejimi) ---- */
+:root {
+  --bg: #F6EEDC;            /* Fon: qum-krem. */
+  --tx: #2B1D14;            /* Matn: to'q jigarrang. */
+  --ac: #1F8A9E;            /* Asosiy aksent: Xiva firuza. */
+  --ac-2: #8A5A2F;          /* Ikkilamchi: yog'och jigarrang. */
+  --gold: #C89B3C;          /* Zargarlik oltin. */
+  --card: #FFF8E8;          /* Karta/fon yuzasi. */
+  --line: rgba(138, 90, 47, .35); /* Chegaralar. */
+  --on-ac: #ffffff;         /* Aksent ustidagi matn. */
+  --shadow: rgba(0, 0, 0, .30);    /* Soya. */
+  --r: 14px;                /* Burchak radiusi. */
+  color-scheme: light;      /* Brauzer elementlari kun rejimida. */
+}
+
+/* ---- Ranglar (TAHRIR: tun rejimi) ---- */
+[data-theme="dark"] {
+  --bg: #0F1C26;            /* Fon: to'q ko'k. */
+  --tx: #F1E8D6;            /* Matn: iliq oq. */
+  --ac: #3DB5C8;            /* Asosiy aksent (tun). */
+  --ac-2: #C08A55;          /* Ikkilamchi (tun). */
+  --gold: #D9B25B;          /* Oltin (tun). */
+  --card: #172A38;          /* Karta (tun). */
+  --line: rgba(192, 138, 85, .35); /* Chegaralar (tun). */
+  --on-ac: #0F1C26;         /* Aksent ustidagi matn (tun). */
+  --shadow: rgba(0, 0, 0, .55);    /* Soya (tun). */
+  color-scheme: dark;       /* Brauzer elementlari tun rejimida. */
+}
+
+/* ---- Asosiy reset va tipografiya ---- */
+* { box-sizing: border-box; }      /* Chegara/ichki joyni o'lchamga kiritish. */
+html { -webkit-text-size-adjust: 100%; } /* Mobil matnni avtomatik kattalashtirmaslik. */
+body {
+  margin: 0;                       /* Tashqi joyni olib tashlash. */
+  background: var(--bg);           /* Fon rangi o'zgaruvchidan. */
+  color: var(--tx);                /* Matn rangi. */
+  font-family: 'Noto Sans', system-ui, sans-serif; /* Matn shrifti + zaxira. */
+  font-size: 16px;                 /* Asosiy o'lcham (kichik telefonda ham o'qiladi). */
+  line-height: 1.6;                /* Satr oralig'i. */
+  overflow-x: hidden;              /* Gorizontal siljishni oldini olish. */
+}
+h1, h2, h3, .brand { font-family: 'Noto Serif', Georgia, serif; } /* Sarlavhalar serif. */
+h2 { color: var(--ac); font-size: clamp(1.4rem, 4vw, 2rem); margin: 2.2rem 0 1rem; } /* Bo'lim sarlavhasi. */
+img { max-width: 100%; height: auto; } /* Rasm konteynerdan chiqmasin. */
+a { color: var(--ac); }            /* Havola rangi. */
+button { font: inherit; }          /* Tugma shrifti meros. */
+
+/* ---- Fon naqshi (juda past shaffoflikda; rang currentColor) ---- */
+body::before {
+  content: "";                     /* Bo'sh kontent. */
+  position: fixed;                 /* Butun sahifaga. */
+  inset: 0;                        /* To'rt tomon. */
+  z-index: -1;                     /* Kontent ostida. */
+  pointer-events: none;            /* Bosishga xalaqit bermasin. */
+  color: var(--gold);              /* currentColor -> oltin. */
+  opacity: .06;                    /* Juda sust. */
+  background-image: url('../assets/ornaments/bg-pattern.svg'); /* Takrorlanuvchi girih. */
+  background-size: 56px;           /* Katak o'lchami. */
+}
+
+/* Ko'rinmas lekin o'qiladigan (screen reader) matn. */
+.visually { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; } /* a11y. */
+
+/* ---- Ko'nikma: faqat klaviatura fokusida ko'ring (a11y) ---- */
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; } /* Fokus halqasi. */
+.skip-link {
+  position: absolute; left: -9999px; /* Odatda ko'rinmas. */
+  top: 0; z-index: 100; padding: 10px 14px; background: var(--ac); color: var(--on-ac); /* Ko'ringanda. */
+}
+.skip-link:focus { left: 8px; top: 8px; } /* Klaviatura bilan fokusda ko'ring. */
+
+/* ---- Header ---- */
+.top {
+  position: sticky; top: 0; z-index: 20; /* Yopishib turadi. */
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; /* Joylashuv. */
+  flex-wrap: wrap;                 /* Tor ekranda pastga tushsin. */
+  padding: 10px 14px;              /* Ichki joy. */
+  background: var(--bg);           /* Fon (eski brauzerlar uchun ham xavfsiz). */
+  backdrop-filter: blur(8px);      /* Orqa fonni xiralashtirish (qo'llab-quvvatlansa). */
+  border-bottom: 1px solid var(--line); /* Pastki chiziq. */
+}
+.brand { display: flex; gap: 10px; align-items: center; color: inherit; text-decoration: none; font-size: 1.25rem; font-weight: 700; } /* Logotip. */
+.brand img { width: 40px; height: 40px; } /* Logotip belgisi. */
+.brand .tagline { display: none; } /* Qisqa shior faqat keng ekranda. */
+@media (min-width: 60rem) { .brand .tagline { display: inline; font-size: .8rem; opacity: .7; font-weight: 400; } } /* Keng ekran. */
+
+/* ---- Til tugmasi ---- */
+.lang { display: flex; align-items: center; gap: 6px; } /* Til tanlagich. */
+.lang select,
+.lang-btn {
+  font: inherit; padding: 8px 10px; border-radius: 10px; /* Shakl. */
+  border: 1px solid var(--ac-2); background: var(--card); color: var(--tx); /* Rang. */
+  min-height: 44px;                /* Sensorli maqsad o'lchami (a11y). */
+}
+.lang label { font-size: .85rem; opacity: .8; } /* Yorliq. */
+
+/* ---- Naqsh ajratgichi (ornament) ---- */
+.orn {
+  height: 18px;                    /* Balandligi. */
+  color: var(--gold);              /* currentColor -> oltin. */
+  background: currentColor;        /* Rang. */
+  -webkit-mask: url('../assets/ornaments/border.svg') repeat-x center / auto 100%; /* Chiziq maskasi. */
+  mask: url('../assets/ornaments/border.svg') repeat-x center / auto 100%; /* Standart. */
+  margin: 4px 0;                   /* Bo'sh joy. */
+}
+/* Ochilganda chapdan o'ngga "chizilib" chiqadi. */
+.orn.draw { animation: draw 1.8s ease-out both; }
+@keyframes draw { from { clip-path: inset(0 100% 0 0); } } /* Ochilish. */
+.section-orn { text-align: center; color: var(--gold); margin: 28px auto; padding: 0 16px; opacity: .8; } /* Bo'lim ajratgichi. */
+.section-orn img { width: 120px; } /* Ornament SVG. */
+
+/* ---- Bo'limlar ---- */
+main { max-width: 1280px; margin: 0 auto; padding: 0 14px 100px; } /* Markaz va pastki joy. */
+.blk { max-width: 900px; margin: 36px auto; } /* Bo'lim kengligi. */
+.section-title { text-align: center; } /* Sarlavha markazda. */
+
+/* ---- Galereya: adaptiv masonry/grid ---- */
+.grid {
+  display: grid; gap: 16px;        /* Kataklar orasi. */
+  grid-template-columns: 1fr;      /* Telefon: 1 ustun. */
+  margin: 18px auto;               /* Bo'sh joy. */
+}
+/* Keng telefon: 1-2 ustun. */
+@media (min-width: 30rem) { .grid { grid-template-columns: repeat(2, 1fr); } }
+/* Planshet: 2-3 ustun. */
+@media (min-width: 48rem) { .grid { grid-template-columns: repeat(3, 1fr); } }
+/* Kompyuter: 3-4 ustun. */
+@media (min-width: 72rem) { .grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* ---- Kartalar: sekin silliq paydo bo'lish (IntersectionObserver + CSS) ---- */
+.card {
+  position: relative;              /* Nishon/badge uchun. */
+  background: var(--card);         /* Karta foni. */
+  border: 1px solid var(--line);   /* Chegara. */
+  border-radius: var(--r);         /* Burchak. */
+  overflow: hidden;                /* Ichkarini kesish. */
+  opacity: 0;                      /* Boshida ko'rinmas. */
+  transform: translateY(14px);     /* Pastdan ko'tariladi. */
+  transition: opacity .5s ease, transform .5s ease, border-color .2s ease; /* Silliq. */
+}
+.card.in { opacity: 1; transform: none; } /* Ko'ringanda. */
+.card:hover { border-color: var(--gold); } /* Sichqoncha ustida. */
+/* Karta chegarasi naqshi (girih) — past shaffoflikda. */
+.card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; /* Dekor. */
+  border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); /* Ichki chiziq. */
+}
+
+.card-media { position: relative; cursor: zoom-in; background: rgba(0,0,0,.08); } /* Rasm joyi. */
+.card-media img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; } /* Rasm. */
+/* Kichik sonli belgi: 1/4 (nechta rasm borligi). */
+.badge-count {
+  position: absolute; top: 8px; right: 8px; z-index: 2; /* O'ng yuqori. */
+  background: rgba(0,0,0,.6); color: #fff; font-size: .78rem; /* Rang/o'lcham. */
+  padding: 2px 8px; border-radius: 99px; /* Pill. */
+}
+/* Usta tanlagani nishoni. */
+.badge-featured {
+  position: absolute; top: 8px; left: 8px; z-index: 2; /* Chap yuqori. */
+  background: var(--gold); color: #2B1D14; font-size: .75rem; font-weight: 700; /* Rang. */
+  padding: 2px 9px; border-radius: 99px; /* Pill. */
+}
+.card-info { padding: 12px 14px 4px; } /* Ma'lumot joyi. */
+.card-info h3 { margin: 0 0 4px; font-size: 1.12rem; } /* Sarlavha. */
+.meta { opacity: .82; font-size: .9rem; } /* O'lcham/material/yil. */
+.price { font-size: .85rem; color: var(--ac-2); margin-top: 4px; } /* "Narxi kelishiladi". */
+
+/* ---- Tugmalar (qo'ng'iroq + Telegram yonma-yon) ---- */
+.btns { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 14px 14px; } /* Tugmalar qatori. */
+.btn {
+  flex: 1; min-width: 110px; text-align: center; /* Teng kenglik. */
+  padding: 11px 12px; border-radius: 10px; border: 0; /* Shakl. */
+  background: var(--ac); color: var(--on-ac); font-weight: 600; font-size: 1rem; /* Rang. */
+  text-decoration: none; cursor: pointer; min-height: 44px; /* Sensorli (a11y). */
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; /* Markaz. */
+}
+.btn.tg { background: #1C86C0; color: #fff; } /* Telegram ko'k. */
+.btn.ig { background: #B02E7A; color: #fff; } /* Instagram. */
+.btn.alt { background: var(--ac-2); color: #fff; } /* Ikkilamchi. */
+.btn.ghost { background: transparent; color: var(--ac); border: 1px solid var(--ac); } /* Kontur. */
+.btn:hover { filter: brightness(1.06); } /* Hover. */
+
+/* ---- Ish jarayoni ---- */
+.process-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } /* Rasmlar. */
+.process-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; } /* Rasm. */
+
+/* ---- Click-to-load YouTube ---- */
+.yt-facade {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; /* Shakl. */
+  border: 0; padding: 0; cursor: pointer; background: #000; /* Fon. */
+  display: block; grid-column: 1 / -1; /* Butun qator. */
+}
+.yt-facade img { width: 100%; height: 100%; object-fit: cover; opacity: .85; } /* Oldindan ko'rinadigan rasm. */
+.yt-facade .yt-play {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; /* Markaz. */
+  color: #fff; font-size: 3rem; text-shadow: 0 2px 12px rgba(0,0,0,.6); /* Rang. */
+}
+.yt-facade .yt-play span { background: rgba(0,0,0,.55); border-radius: 99px; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; } /* Tugma doirasi. */
+.yt-iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; grid-column: 1 / -1; display: block; } /* Iframe. */
+
+/* ---- FAQ accordion ---- */
+details { border-bottom: 1px solid var(--line); padding: 12px 0; } /* Qator. */
+summary { cursor: pointer; font-weight: 600; list-style: none; position: relative; padding-right: 24px; } /* Sarlavha. */
+summary::-webkit-details-marker { display: none; } /* Standart belgini olib tashlash. */
+summary::after { content: "+"; position: absolute; right: 4px; top: 0; color: var(--ac); font-weight: 700; } /* Qo'shuvchi. */
+details[open] summary::after { content: "–"; } /* Ochiqda minus. */
+details p { margin: 8px 0 0; opacity: .9; } /* Javob. */
+
+/* ---- Aloqa ---- */
+.contact-list { list-style: none; padding: 0; margin: 12px 0; } /* Ro'yxat. */
+.contact-list li { margin: 8px 0; } /* Qator. */
+#map { width: 100%; height: 320px; border: 0; border-radius: var(--r); margin-top: 12px; background: var(--card); } /* Xarita. */
+
+/* ---- Footer ---- */
+footer { text-align: center; padding: 28px 16px 100px; opacity: .75; border-top: 1px solid var(--line); margin-top: 40px; } /* Pastki. */
+footer .orn { max-width: 320px; margin: 0 auto 16px; } /* Ornament. */
+
+/* ---- Suzib yuruvchi kun/tun tugmasi (pastki o'ng burchak) ---- */
+#theme {
+  position: fixed; right: 14px; bottom: 14px; z-index: 30; /* O'ng past. */
+  width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); /* Dumaloq. */
+  background: var(--gold); color: #2B1D14; font-size: 1.4rem; cursor: pointer; /* Rang. */
+  box-shadow: 0 4px 14px var(--shadow); /* Soya. */
+}
+#theme:hover { filter: brightness(1.06); } /* Hover. */
+
+/* ---- Xabarlar (update + install) ---- */
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 78px; z-index: 40; /* Pastki markaz. */
+  background: var(--card); color: var(--tx); border: 1px solid var(--gold); /* Rang. */
+  border-radius: 12px; padding: 12px 14px; box-shadow: 0 6px 24px var(--shadow); /* Shakl. */
+  display: flex; gap: 12px; align-items: center; max-width: calc(100vw - 28px); /* Joylashuv. */
+}
+.toast[hidden] { display: none; } /* Yashirin. */
+.toast button { min-height: 40px; } /* Tugma. */
+
+/* ---- Lightbox (kattalashtirilgan ko'rinish) ---- */
+#lb {
+  position: fixed; inset: 0; z-index: 100; /* Butun ekran. */
+  background: rgba(0, 0, 0, .93); /* To'q fon. */
+  display: flex; flex-direction: column; /* Ustma-ust. */
+}
+#lb[hidden] { display: none; }   /* Yashirin. */
+.lb-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 10px; pointer-events: none; } /* Yuqori panel. */
+.lb-bar .lb-grp { display: flex; gap: 8px; pointer-events: auto; } /* Tugmalar. */
+.lb-stage {
+  flex: 1; min-height: 0; width: 100%; overflow: hidden; /* Konteyner. */
+  display: flex; align-items: center; justify-content: center; /* Markaz. */
+  touch-action: none;              /* Pinch/swipe ni o'zimiz boshqaramiz. */
+}
+.lb-stage img {
+  max-width: 100%; max-height: 100%; object-fit: contain; /* Sig'dirish. */
+  cursor: zoom-in; transform-origin: center; /* Zoom markazi. */
+  transition: transform .15s ease; /* Silliq. */
+  will-change: transform;          /* Optimizatsiya. */
+  user-select: none; -webkit-user-drag: none; /* Sudrab olib ketmasin. */
+}
+.lb-stage.zoomed img { cursor: zoom-out; transition: none; } /* Zoom paytida. */
+.lb-stage iframe { width: 100%; max-width: 960px; aspect-ratio: 16 / 9; border: 0; } /* Video. */
+.nav {
+  width: 46px; height: 46px; border-radius: 50%; border: 0; /* Dumaloq. */
+  background: rgba(255, 255, 255, .22); color: #fff; font-size: 1.6rem; cursor: pointer; /* Rang. */
+}
+.nav:hover { background: rgba(255, 255, 255, .34); } /* Hover. */
+#lbx { position: absolute; top: 10px; right: 10px; z-index: 4; } /* Yuqori o'ng ✕. */
+#lbp, #lbn { position: absolute; top: 45%; z-index: 4; } /* Strelkalar. */
+#lbp { left: 8px; } /* Chap. */
+#lbn { right: 8px; } /* O'ng. */
+.lb-zoom { } /* Zoom tugmalari. */
+#lba { width: 100%; max-width: 560px; margin: 0 auto; padding: 10px; } /* Aloqa tugmalari. */
+
+/* ---- Yuklanish animatsiyasi ---- */
+.loader { width: 48px; height: 48px; color: var(--ac); } /* SVG. */
+@media (prefers-reduced-motion: reduce) { .loader animateTransform { display: none; } } /* Kamroq harakat. */
+
+/* ---- Kamroq harakat (a11y) — barcha animatsiya o'chadi ---- */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } /* O'chirish. */
+  .card { opacity: 1 !important; transform: none !important; } /* Darhol ko'rsatish. */
+}
+
+/* ---- Sust qurilmalar: animatsiyani yengillashtirish ---- */
+@media (prefers-reduced-data: reduce) { .orn.draw { animation: none; } } /* Kam ma'lumot. */
+
+/* ---- Kichik ekranlar ---- */
+@media (max-width: 30rem) {
+  .btns { flex-direction: column; } /* Tugmalar ustma-ust. */
+  .btn { width: 100%; } /* To'liq kenglik. */
+  .top { padding: 8px 10px; } /* Kichik joy. */
+}

@@ -1,14 +1,57 @@
 {
+  "_izoh": "BUYUMLAR RO'YXATI. Yangi ish qo'shish = shu faylga bitta blok nusxalab yozish + rasmlarni images/ papkasiga tashlash (docs/YANGI-ISH-QOSHISH.md ga qarang). Rasm nomlari kengaytmasiz, hajmli qo'shimchasiz (masalan `darvoza-001-1`). Sarlavha har tilda; yozilmagan til o'zbekcha (uz) chiqadi. QUYIDAGI NAMUNA BUYUMLAR — real rasm va ma'lumotlar bilan almashtiring.",
   "items": [
-    {"id":"darvoza-001","featured":true,
-     "title":{"uz":"Naqshli darvoza","uz-cyrl":"Нақшли дарвоза","ru":"Резные ворота","en":"Carved gate","tr":"Oymalı kapı"},
-     "size":"320 × 210 sm","wood":"walnut","year":2024,"images":["sample-1.svg","sample-2.svg"],"youtube":""},
-    {"id":"minbar-002",
-     "title":{"uz":"Masjid minbari","ru":"Минбар для мечети","en":"Mosque minbar"},
-     "size":"240 × 90 × 260 sm","wood":"elm","year":2023,"images":["sample-2.svg"],"youtube":""},
-    {"id":"eshik-003",
-     "title":{"uz":"MDF eshik","ru":"МДФ дверь","en":"MDF door"},
-     "size":"210 × 90 sm","wood":"mdf","year":2025,"images":["sample-3.svg"],"youtube":""}
+    {
+      "id": "darvoza-001",
+      "featured": true,
+      "title": {
+        "uz": "Naqshli darvoza",
+        "uz-cyrl": "Нақшли дарвоза",
+        "ru": "Резные ворота",
+        "en": "Carved gate",
+        "tr": "Oymalı kapı"
+      },
+      "size": "320 × 210 sm",
+      "wood": "walnut",
+      "year": 2024,
+      "images": ["darvoza-001-1", "darvoza-001-2"],
+      "youtube": ""
+    },
+    {
+      "id": "minbar-002",
+      "featured": false,
+      "title": {
+        "uz": "Masjid minbari",
+        "uz-cyrl": "Масжид минбари",
+        "ru": "Минбар для мечети",
+        "en": "Mosque minbar",
+        "tr": "Minber"
+      },
+      "size": "240 × 90 × 260 sm",
+      "wood": "elm",
+      "year": 2023,
+      "images": ["minbar-002-1"],
+      "youtube": ""
+    },
+    {
+      "id": "eshik-003",
+      "featured": false,
+      "title": {
+        "uz": "MDF eshik",
+        "uz-cyrl": "МДФ эшик",
+        "ru": "МДФ-дверь",
+        "en": "MDF door",
+        "tr": "MDF kapı"
+      },
+      "size": "210 × 90 sm",
+      "wood": "mdf",
+      "year": 2025,
+      "images": ["eshik-003-1"],
+      "youtube": ""
+    }
   ],
-  "process": {"photos":["sample-1.svg","sample-3.svg"],"youtube":""}
+  "process": {
+    "photos": ["process-1", "process-2", "process-3", "process-4"],
+    "youtube": ""
+  }
 }

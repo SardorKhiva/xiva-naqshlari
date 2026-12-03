@@ -1,0 +1,12 @@
+<!-- LOGOTIP VARIANTI 3: faqat yozuv + pastki girih chiziq (klassik). -->
+<!-- Usta bilan kelishib bittasini tanlang. -->
+<!-- Boshqa rasm qoʻyish uchun shu faylni oʻz faylingiz bilan bir xil nom bilan almashtiring. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 52" role="img" aria-label="Xiva naqshlari">
+  <!-- Serif yozuv -->
+  <text x="120" y="28" text-anchor="middle" font-family="Noto Serif, Georgia, serif" font-size="24" font-weight="700" fill="currentColor">Xiva naqshlari</text>
+  <!-- Pastki girih ajratgich -->
+  <g fill="none" stroke="currentColor" stroke-width="1.2" transform="translate(96 38)">
+    <path d="M0 4l4 4-4 4-4-4zM-12 8h8M12 8h-8"/>
+    <circle cx="0" cy="8" r="1.4" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

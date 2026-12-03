@@ -1,0 +1,13 @@
+<!-- MASKABLE ikona: toʻliq boʻyagan kvadrat, markaziy «xavfsiz zona» ichida motif. -->
+<!-- Android/adaptive ikonalar uchun (manifest purpose=maskable). Chekkalar qirqiladi — muhim narsa markazda. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Xiva naqshlari">
+  <!-- Toʻliq fon (qirqish uchun chekkasiz) -->
+  <rect width="64" height="64" fill="#1F8A9E"/>
+  <!-- Xavfsiz zona (markaziy ~80%) ichidagi oltin motif -->
+  <g fill="none" stroke="#C89B3C" stroke-width="2" stroke-linejoin="round" transform="translate(8 8) scale(0.75)">
+    <rect x="18" y="18" width="28" height="28"/>
+    <rect x="18" y="18" width="28" height="28" transform="rotate(45 32 32)"/>
+    <path d="M32 22l10 10-10 10-10-10z"/>
+    <circle cx="32" cy="32" r="3" fill="#C89B3C" stroke="none"/>
+  </g>
+</svg>

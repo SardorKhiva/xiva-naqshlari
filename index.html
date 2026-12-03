@@ -1,55 +1,197 @@
 <!DOCTYPE html>
+<!-- Xiva naqshlari — Xorazm uslubida yog'och o'ymakorligi. Bitta sahifali PWA, backendsiz. -->
+<!-- Hamma izohlar o'zbek tilida. Tahrirlash joylari `TAHRIR:` belgisi bilan. -->
 <html lang="uz">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Xiva naqshlari — yog‘och o‘ymakorligi</title>
-<meta name="description" content="Xiva naqshlari: Sapayevlar sulolasi ustaxonasi. Naqshli darvoza, ustun, eshik, minbar.">
-<meta name="theme-color" content="#1F8A9E">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Xiva naqshlari">
-<meta property="og:description" content="Xiva naqshlari: Sapayevlar sulolasi ustaxonasi. Naqshli darvoza, ustun, eshik, minbar.">
-<meta property="og:url" content="https://sardorkhiva.github.io/xiva-naqshlari/">
-<meta property="og:image" content="https://sardorkhiva.github.io/xiva-naqshlari/assets/icon-512.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icon.svg">
-<link rel="apple-touch-icon" href="assets/icon-192.png">
-<link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8"><!-- Kodlash. -->
+<meta name="viewport" content="width=device-width, initial-scale=1"><!-- Mobile-first, responsiv. -->
+<title>Xiva naqshlari — Xorazm uslubida yog‘och o‘ymakorligi</title><!-- SEO sarlavha. -->
+<meta name="description" content="Xiva naqshlari: Sapayevlar sulolasi ustaxonasi. Xorazm uslubida naqshli darvoza, ustun, MDF eshik, masjid minbari. Qo‘ng‘iroq yoki Telegram."><!-- SEO tavsif. -->
+<meta name="theme-color" content="#1F8A9E"><!-- Brauzer/PWA rangi (kun); tun uchun JS yangilaydi. -->
+<link rel="canonical" href="https://sardorkhiva.github.io/xiva-naqshlari/"><!-- Kanonik manzil. -->
+
+<!-- Open Graph (Telegram'da havola chiroyli ko'rinishi uchun). -->
+<meta property="og:type" content="website"><!-- Tur. -->
+<meta property="og:site_name" content="Xiva naqshlari"><!-- Sayt nomi. -->
+<meta property="og:title" content="Xiva naqshlari — Xorazm uslubida yog‘och o‘ymakorligi"><!-- OG sarlavha. -->
+<meta property="og:description" content="Xorazm uslubida naqshli darvoza, ustun, MDF eshik, masjid minbari. Qo‘ng‘iroq yoki Telegram."><!-- OG tavsif. -->
+<meta property="og:url" content="https://sardorkhiva.github.io/xiva-naqshlari/"><!-- OG manzil. -->
+<meta property="og:image" content="https://sardorkhiva.github.io/xiva-naqshlari/assets/icons/icon-512.png"><!-- OG rasm. -->
+<meta property="og:locale" content="uz_UZ"><!-- Til. -->
+<meta name="twitter:card" content="summary_large_image"><!-- Twitter karta. -->
+
+<!-- PWA. -->
+<link rel="manifest" href="manifest.webmanifest"><!-- Manifest. -->
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml"><!-- Vektor ikon. -->
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png"><!-- PNG ikon. -->
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><!-- iOS ikon. -->
+
+<!-- Shriftlarni oldindan yuklash (offline, fonts/). -->
+<link rel="preload" href="fonts/NotoSans-Regular.ttf" as="font" type="font/ttf" crossorigin><!-- Matn shrifti. -->
+<link rel="preload" href="fonts/NotoSerif-Regular.ttf" as="font" type="font/ttf" crossorigin><!-- Sarlavha shrifti. -->
+
+<link rel="stylesheet" href="css/style.css"><!-- Asosiy CSS. -->
+
+<!-- JSON-LD: LocalBusiness (SEO). TAHRIR: telefon/manzil config.js bilan moslang. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Xiva naqshlari",
+  "description": "Xorazm uslubida yog'och o'ymakorligi ustaxonasi: naqshli darvoza, ustun, MDF eshik, masjid minbari.",
+  "telephone": "+998912752880",
+  "address": { "@type": "PostalAddress", "streetAddress": "Xiva shahri, Sapayevlar koʻchasi", "addressLocality": "Xiva", "addressCountry": "UZ" },
+  "geo": { "@type": "GeoCoordinates", "latitude": 41.398710, "longitude": 60.371150 },
+  "url": "https://sardorkhiva.github.io/xiva-naqshlari/",
+  "image": "https://sardorkhiva.github.io/xiva-naqshlari/assets/icons/icon-512.png",
+  "foundingDate": "2020",
+  "priceRange": "$$"
+}
+</script>
 </head>
 <body>
+<!-- Klaviatura foydalanuvchilari uchun o'tkazib yuborish. -->
+<a class="skip-link" href="#gallery">Asosiy kontentga o'tish</a>
+
+<!-- ===================== HEADER ===================== -->
 <header class="top">
-  <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="40" height="40"><span>Xiva naqshlari</span></a>
-  <!-- TAHRIR: til tugmasi kerak bo‘lmasa, quyidagi select elementini izohga oling -->
-  <select id="lang" aria-label="Til">
-    <option value="uz">O‘zbekcha</option><option value="uz-cyrl">Ўзбекча</option>
-    <option value="ru">Русский</option><option value="en">English</option><option value="tr">Türkçe</option>
-  </select>
+  <!-- Kichik logotip + «Xiva naqshlari». TAHRIR: logotip assets/ornaments/logo-*.svg; ishlatilgani assets/icons/icon.svg. -->
+  <a class="brand" href="./" aria-label="Xiva naqshlari">
+    <img src="assets/icons/icon.svg" alt="" width="40" height="40"><!-- Logotip belgisi. -->
+    <span><span data-i18n="brand">Xiva naqshlari</span><span class="tagline" data-i18n="tagline"></span></span><!-- Nom + shior. -->
+  </a>
+  <nav aria-label="Bo'limlar">
+    <!-- Kichik navigatsiya. -->
+    <a href="#gallery" data-i18n="nav_gallery">Galereya</a>
+    <a href="#process" data-i18n="nav_process">Ish jarayoni</a>
+    <a href="#faq" data-i18n="nav_faq">Savollar</a>
+    <a href="#contact" data-i18n="nav_contact">Aloqa</a>
+  </nav>
+  <!-- TIL TUGMASI: kerak boʻlmasa izohga oling -->
+  <div class="lang">
+    <label for="lang" class="visually" data-i18n="language">Til</label><!-- Yorliq. -->
+    <select id="lang" aria-label="Til" data-i18n-attr="aria-label:language"><!-- Til tanlagich. -->
+      <option value="uz" data-i18n="lang_uz">O‘zbekcha</option><!-- Lotin. -->
+      <option value="uz-cyrl" data-i18n="lang_uz_cyrl">Ўзбекча</option><!-- Kirill. -->
+      <option value="ru" data-i18n="lang_ru">Русский</option><!-- Rus. -->
+      <option value="en" data-i18n="lang_en">English</option><!-- Ingliz. -->
+      <option value="tr" data-i18n="lang_tr">Türkçe</option><!-- Turk. -->
+    </select>
+  </div>
 </header>
-<div class="orn" aria-hidden="true"></div>
+
+<!-- Header ostidagi naqsh ajratgichi; ochilganda "chizilib" chiqadi. -->
+<div class="orn draw" aria-hidden="true"></div>
+
 <main>
-  <!-- Galereya: kartalar js/app.js orqali data/items.json dan yasaladi -->
-  <section id="gallery" class="grid"></section>
-  <section class="blk"><h2 data-i18n="process"></h2><div id="process"></div></section>
-  <section class="blk"><h2 data-i18n="faq"></h2>
-    <!-- TAHRIR: savol-javoblar i18n.json da (q1/a1, q2/a2). Yangisini shu yerga nusxalab, q3/a3 qo‘shing -->
+  <!-- ===================== GALEREYA ===================== -->
+  <section id="gallery-section" aria-labelledby="gallery-title">
+    <h2 id="gallery-title" class="section-title" data-i18n="gallery_title">Galereya</h2><!-- Sarlavha. -->
+    <!-- Kartalar js/gallery.js orqali data/items.json dan yasaladi. -->
+    <div id="gallery" class="grid"><!-- Yuklanish animatsiyasi. --><div class="loader" role="status" aria-label="Yuklanmoqda" data-i18n-attr="aria-label:loading"></div></div>
+  </section>
+
+  <!-- Bo'lim ajratgichi (SVG ornament; boshqa rasm qo'yish uchun faylni bir xil nom bilan almashtiring). -->
+  <div class="section-orn" aria-hidden="true"><img src="assets/ornaments/girih.svg" alt="" width="48" height="48"></div>
+
+  <!-- ===================== ISH JARAYONI ===================== -->
+  <section id="process" class="blk" aria-labelledby="process-title">
+    <h2 id="process-title" class="section-title" data-i18n="process_title">Ish jarayoni</h2><!-- Sarlavha. -->
+    <p class="process-text" data-i18n="process_text"></p><!-- Qisqa matn (2-3 gap). -->
+    <!-- 4-6 rasm + 1-2 YouTube (click-to-load); data/items.json -> process. -->
+    <div id="process-grid" class="process-grid"></div>
+  </section>
+
+  <div class="section-orn" aria-hidden="true"><img src="assets/ornaments/islimiy.svg" alt="" width="48" height="48"></div>
+
+  <!-- ===================== FAQ ===================== -->
+  <section id="faq" class="blk" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="section-title" data-i18n="faq_title">Ko‘p so‘raladigan savollar</h2><!-- Sarlavha. -->
+    <!-- TAHRIR: savol-javoblar i18n/*.json da (q1/a1 ... q8/a8). -->
+    <!-- Yangi savol qo'shish: quyidagi <details> ni nusxalab, i18n kalitlarini qo'shing. -->
     <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
     <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+    <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+    <details><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details>
+    <details><summary data-i18n="q5"></summary><p data-i18n="a5"></p></details>
+    <details><summary data-i18n="q6"></summary><p data-i18n="a6"></p></details>
+    <details><summary data-i18n="q7"></summary><p data-i18n="a7"></p></details>
+    <details><summary data-i18n="q8"></summary><p data-i18n="a8"></p></details>
   </section>
-  <section class="blk"><h2 data-i18n="contact"></h2><div id="cbtns" class="btns"></div>
-    <iframe id="map" loading="lazy" title="Xarita"></iframe></section>
+
+  <div class="section-orn" aria-hidden="true"><img src="assets/ornaments/qochqor.svg" alt="" width="48" height="48"></div>
+
+  <!-- ===================== ALOQA ===================== -->
+  <section id="contact" class="blk" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="section-title" data-i18n="contact_title">Biz bilan aloqa</h2><!-- Sarlavha. -->
+    <div id="contact-body"></div><!-- Ma'lumotlar + tugmalar (js). -->
+    <!-- Joylashuv xaritasi (Google Maps embed). TAHRIR: config.js lat/lng. -->
+    <iframe id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Joylashuv xaritasi" data-i18n-attr="title:map_title"></iframe>
+    <!-- «Yoʻlni ochish» tugmalari (Google Maps va Yandex Maps). -->
+    <div class="btns" id="routes"></div>
+  </section>
+
+  <!-- TAHRIR: «Biz haqimizda» kichik blok. Eski surat (ustaxona/usta) uchun rasmni
+       images/ ga qo'yib, ostidagi izohga olingan <img> ni oching. -->
+  <!-- <section class="blk"><h2 data-i18n="nav_contact"></h2><img src="images/workshop.jpg" alt="Ustaxona" loading="lazy"></section> -->
 </main>
-<footer>© Xiva naqshlari, Sapayevlar sulolasi</footer>
-<button id="theme" aria-label="Kun / tun">◐</button>
-<!-- Lightbox: zoom (rasmni bosing), oldingi/keyingi, yuqori o‘ngda ✕ -->
-<div id="lb" hidden role="dialog" aria-modal="true">
-  <button id="lbx" class="nav" aria-label="Yopish">✕</button>
-  <button id="lbp" class="nav" aria-label="Oldingi">‹</button>
-  <div id="lbs"></div>
-  <button id="lbn" class="nav" aria-label="Keyingi">›</button>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="orn" aria-hidden="true"></div><!-- Ornament. -->
+  <div><strong data-i18n="footer_workshop">Xiva naqshlari</strong></div><!-- Ustaxona nomi. -->
+  <div>© <span id="footer-year"></span> · <span data-i18n="footer_family">Sapayevlar sulolasi</span></div><!-- Yil + sulola. -->
+</footer>
+
+<!-- ===================== SUZIB YURUVCHI KUN/TUN TUGMASI ===================== -->
+<button id="theme" type="button" aria-label="Kun / tun rejimi" aria-pressed="false" data-i18n-attr="aria-label:theme_toggle">☾</button>
+
+<!-- «Yangilanish mavjud» xabari. -->
+<div id="toast-update" class="toast" hidden role="status">
+  <span data-i18n="update_available">Yangilanish mavjud</span><!-- Matn. -->
+  <button id="update-reload" class="btn" type="button" data-i18n="update_reload">Yangilash</button><!-- Yangilash. -->
+</div>
+
+<!-- «Ilovani oʻrnatish» (A2HS) — qulay joyda, bezovta qilmasdan. -->
+<div id="toast-install" class="toast" hidden role="status">
+  <button id="install-app" class="btn" type="button" data-i18n="install_app">Ilovani o‘rnatish</button><!-- O'rnatish. -->
+  <button id="install-dismiss" class="btn ghost" type="button" aria-label="Yopish" data-i18n-attr="aria-label:install_dismiss" data-i18n="install_dismiss">Yopish</button><!-- Yopish. -->
+</div>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Buyum rasmlari">
+  <!-- Yuqori panel: zoom + yuqori o'ng ✕. -->
+  <div class="lb-bar">
+    <span class="lb-grp" aria-hidden="true"></span><!-- Chap bo'sh joy. -->
+    <span class="lb-grp">
+      <button id="lbzin" class="nav lb-zoom" type="button" aria-label="Kattalashtirish" data-i18n-attr="aria-label:lb_zoom_in">+</button><!-- Zoom in. -->
+      <button id="lbzout" class="nav lb-zoom" type="button" aria-label="Kichraytirish" data-i18n-attr="aria-label:lb_zoom_out">−</button><!-- Zoom out. -->
+    </span>
+  </div>
+  <!-- Yuqori o'ng burchakdagi ✕ tugma. -->
+  <button id="lbx" class="nav" type="button" aria-label="Yopish" data-i18n-attr="aria-label:lb_close">✕</button>
+  <!-- Oldingi. -->
+  <button id="lbp" class="nav" type="button" aria-label="Oldingi" data-i18n-attr="aria-label:lb_prev">‹</button>
+  <!-- Slayd kontenti. -->
+  <div id="lb-stage" class="lb-stage"></div>
+  <!-- Keyingi. -->
+  <button id="lbn" class="nav" type="button" aria-label="Keyingi" data-i18n-attr="aria-label:lb_next">›</button>
+  <!-- Oynachada ham tel va Telegram tugmalari. -->
   <div id="lba" class="btns"></div>
 </div>
-<script src="config.js"></script>
-<script src="js/app.js"></script>
+
+<!-- ===================== STATISTIKA (ixtiyoriy; kerak bo'lmasa izohga oling) ===================== -->
+<!-- TAHRIR: Cloudflare Web Analytics / GoatCounter / Google Analytics.
+     Masalan Cloudflare: <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"SIZNING_TOKEN"}'></script>
+     GoatCounter: <script data-goatcounter="https://SIZ.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+     Kerak bo'lmasa shu blokni izohda qoldiring. -->
+<!-- <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"SIZNING_TOKEN"}'></script> -->
+
+<!-- Skriptlar (tartib muhim). config -> theme -> i18n -> gallery -> app. -->
+<script src="config.js"></script><!-- Sozlamalar. -->
+<script src="js/theme.js"></script><!-- Kun/tun. -->
+<script src="js/i18n.js"></script><!-- Tillar. -->
+<script src="js/gallery.js"></script><!-- Galereya + lightbox. -->
+<script src="js/app.js"></script><!-- Asosiy. -->
 </body>
 </html>

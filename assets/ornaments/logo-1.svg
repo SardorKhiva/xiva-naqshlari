@@ -1,0 +1,14 @@
+<!-- LOGOTIP VARIANTI 1: Xorazm naqshi belgisi + «Xiva naqshlari» yozuvi (gorizontal). -->
+<!-- Usta bilan kelishib bittasini tanlang. Rang `currentColor` orqali; sarlavha rangi alohida. -->
+<!-- Boshqa rasm qoʻyish uchun shu faylni oʻz faylingiz bilan bir xil nom bilan almashtiring. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" role="img" aria-label="Xiva naqshlari">
+  <!-- Belgi: markaziy diamond + islimiy tutas + girih ramka -->
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    <rect x="4" y="4" width="40" height="40" rx="8"/>
+    <path d="M24 14l10 10-10 10-10-10z"/>
+    <path d="M14 24h-6c-3 0-3-4 0-4s3 4 0 4M34 24h6c3 0 3-4 0-4s-3 4 0 4"/>
+    <rect x="9" y="9" width="30" height="30" transform="rotate(45 24 24)" stroke-width="1" stroke-opacity="0.5"/>
+  </g>
+  <!-- Yozuv -->
+  <text x="54" y="32" font-family="Noto Serif, Georgia, serif" font-size="22" font-weight="700" fill="currentColor">Xiva naqshlari</text>
+</svg>

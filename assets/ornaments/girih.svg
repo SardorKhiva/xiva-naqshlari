@@ -1,0 +1,14 @@
+<!-- Girih (geometrik) naqsh elementi: 8 burchakli yulduz + ichki diamond. -->
+<!-- Boshqa rasm qoʻyish uchun shu faylni oʻz faylingiz bilan bir xil nom bilan almashtiring. -->
+<!-- Rang `currentColor` orqali boshqariladi. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+    <!-- Tashqi 8 burchakli yulduz (ikki kvadrat 45° bilan) -->
+    <rect x="9" y="9" width="30" height="30"/>
+    <rect x="9" y="9" width="30" height="30" transform="rotate(45 24 24)"/>
+    <!-- Ichki diamond -->
+    <path d="M24 14l10 10-10 10-10-10z"/>
+    <!-- Markaz nuqta -->
+    <circle cx="24" cy="24" r="2" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

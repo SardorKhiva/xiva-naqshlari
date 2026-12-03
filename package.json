@@ -1,0 +1,11 @@
+{
+  "name": "xiva-naqshlari",
+  "version": "1.0.0",
+  "description": "Xiva naqshlari — Xorazm uslubida yog'och o'ymakorligi ustaxonasi. Bitta sahifali PWA, backendsiz, HTML+CSS+vanilla JS.",
+  "private": true,
+  "scripts": {
+    "optimize-images": "node tools/optimize-images.js"
+  },
+  "keywords": ["pwa", "omarchy", "uzbek", "wood-carving", "xorazm"],
+  "license": "MIT"
+}

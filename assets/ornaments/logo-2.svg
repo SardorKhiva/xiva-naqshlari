@@ -1,0 +1,15 @@
+<!-- LOGOTIP VARIANTI 2: toʻq kvadrat ichida oltin girih + yozuv. -->
+<!-- Usta bilan kelishib bittasini tanlang. -->
+<!-- Boshqa rasm qoʻyish uchun shu faylni oʻz faylingiz bilan bir xil nom bilan almashtiring. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" role="img" aria-label="Xiva naqshlari">
+  <!-- Toʻq kvadrat fon -->
+  <rect width="48" height="48" rx="10" fill="currentColor"/>
+  <!-- Oltin naqsh (currentColor ni fon sifatida ishlatganimiz uchun stroke rangi inline) -->
+  <g fill="none" stroke="#C89B3C" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M24 12l12 12-12 12-12-12z"/>
+    <rect x="12" y="12" width="24" height="24" transform="rotate(45 24 24)"/>
+    <circle cx="24" cy="24" r="2.6" fill="#C89B3C" stroke="none"/>
+  </g>
+  <!-- Yozuv -->
+  <text x="58" y="32" font-family="Noto Serif, Georgia, serif" font-size="22" font-weight="700" fill="currentColor">Xiva naqshlari</text>
+</svg>

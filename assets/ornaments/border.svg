@@ -1,5 +1,17 @@
-<!-- Naqsh chizig‘i (islimiy ruhidagi). Qora rang = ko‘rinadigan joy; rangini CSS (--gd) beradi.
-     ALMASHTIRISH: shu nomli o‘z SVG faylingizni qo‘ying (viewBox balandligi 16, kengligi ixtiyoriy, shakllar qora). -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 16"><g fill="none" stroke="#000" stroke-width="1.4">
-<path d="M32 2l6 6-6 6-6-6z"/><path d="M26 8H14c-4 0-4-5 0-5s4 5 0 5M38 8h12c4 0 4-5 0-5s-4 5 0 5"/>
-<circle cx="4" cy="8" r="1.6"/><circle cx="60" cy="8" r="1.6"/></g></svg>
+<!-- Naqsh chizig‘i (islimiy ruhidagi) — header ajratgichi va boʻlim chegaralari uchun. -->
+<!-- Boshqa rasm qoʻyish uchun shu faylni oʻz faylingiz bilan bir xil nom bilan almashtiring. -->
+<!-- Rang `currentColor` orqali boshqariladi (CSS da `color` yoki mask/fill bering); shakllar `currentColor`. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 16" preserveAspectRatio="xMidYMid slice">
+  <!-- Chiziq + oʻrta gul: butun chiziq shaffof, rangni ota element beradi -->
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <!-- Oʻrta diamond (naqsh markazi) -->
+    <path d="M32 2l6 6-6 6-6-6z"/>
+    <!-- Chap tomondagi islimiy tutas va dumaloq -->
+    <path d="M26 8H14c-4 0-4-5 0-5s4 5 0 5"/>
+    <!-- Oʻng tomondagi islimiy tutas va dumaloq -->
+    <path d="M38 8h12c4 0 4-5 0-5s-4 5 0 5"/>
+    <!-- Chetdagi kichik nuqtalar -->
+    <circle cx="4" cy="8" r="1.6"/>
+    <circle cx="60" cy="8" r="1.6"/>
+  </g>
+</svg>

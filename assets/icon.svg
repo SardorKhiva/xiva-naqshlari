@@ -1,5 +1,0 @@
-<!-- Logotip/ikona: sakkiz qirrali yulduz (Xorazm naqshlarining asosiy shakli). ALMASHTIRISH: shu nomli fayl + icon-192.png, icon-512.png -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#1F8A9E"/>
-<g transform="translate(256 256)"><rect x="-130" y="-130" width="260" height="260" fill="#C89B3C"/>
-<rect x="-130" y="-130" width="260" height="260" fill="#C89B3C" transform="rotate(45)"/>
-<circle r="84" fill="#1F8A9E"/><rect x="-44" y="-44" width="88" height="88" fill="#F6EEDC" transform="rotate(45)"/></g></svg>

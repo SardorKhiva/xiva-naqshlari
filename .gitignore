@@ -1,2 +1,18 @@
+# .gitignore — Xiva naqshlari.
+
+# Original og'ir rasmlar GitHub'ga yuklanmaydi (faqat tayyorlangan WebP images/ ga). 
 originals/*
 !originals/.gitkeep
+
+# Node modullari.
+node_modules/
+
+# Lokal build/skript vaqtinchaliklari.
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Tizim.
+.DS_Store
+Thumbs.db

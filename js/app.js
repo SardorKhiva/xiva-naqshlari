@@ -1,115 +1,196 @@
-/* Xiva naqshlari: asosiy kod (kutubxonasiz, vanilla JS) */
+/* ============================================================================
+ * APP.JS — Xiva naqshlari: asosiy mantiq (kutubxonasiz, vanilla JS).
+ *
+ * Vazifalar:
+ *   - Konfiguratsiya, i18n, galereya, ish jarayoni, aloqa, FAQ ulanadi.
+ *   - Til o'zgarganda (`langchange`) hamma narsa qayta chiziladi (reloadsiz).
+ *   - ALOQA ma'lumotlari config.js dan; xarita embed; yo'lni ochish tugmalari.
+ *   - Service Worker ro'yxatdan o'tkaziladi + "Yangilash" xabari.
+ *   - «Ilovani oʻrnatish» (A2HS) qulay joyda, bezovta qilmasdan.
+ * Hamma izoh o'zbek tilida.
+ * ==========================================================================*/
 'use strict';
-const C = window.CONFIG;                       // config.js: telefon, Telegram, Instagram, xarita
-const LANGS = ['uz', 'uz-cyrl', 'ru', 'en', 'tr'];
-let T = {}, D = {items: [], process: {}}, L = 'uz', slides = [], idx = 0, item = null;
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));  // HTML atribut/matn uchun xavfsiz
-const ls = {                                   // localStorage xato bersa ham sayt ishlayveradi
-  g: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
-  s: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
-};
-const t = k => (T[L] && T[L][k]) || (T.uz && T.uz[k]) || k;   // tarjima (topilmasa o‘zbekcha)
-const loc = o => (o && (o[L] || o.uz)) || '';                  // {uz:'..', ru:'..'} dan joriy til
+(function () {
 
-/* 1) KUN/TUN rejimi: saqlangan tanlov, bo‘lmasa qurilma sozlamasi */
-const setTheme = v => { document.documentElement.dataset.theme = v; ls.s('theme', v); };
-setTheme(ls.g('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-$('#theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+/* Konfiguratsiya (config.js). */
+const C = window.CONFIG || {};
 
-/* 2) TIL: saqlangan tanlov, keyin qurilma tili (ru/tr/en/uz), aks holda o‘zbekcha */
-function pickLang() {
-  const s = ls.g('lang'); if (LANGS.includes(s)) return s;
-  for (const n of (navigator.languages || [navigator.language || 'uz'])) {
-    const l = n.toLowerCase();
-    if (l.startsWith('ru')) return 'ru';
-    if (l.startsWith('tr')) return 'tr';
-    if (l.startsWith('en')) return 'en';
-    if (l.startsWith('uz')) return l.includes('cyrl') ? 'uz-cyrl' : 'uz';
-  }
-  return 'uz';
-}
-function setLang(l) {
-  L = l; ls.s('lang', l); $('#lang').value = l;
-  document.documentElement.lang = l === 'uz-cyrl' ? 'uz-Cyrl' : l;
-  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
-  renderGallery(); renderProcess(); renderContact();
-}
+/* HTML xavfsiz. */
+const esc = (window.Gallery && window.Gallery.esc) ? window.Gallery.esc : (s) =>
+  String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-/* 3) Tel va Telegram tugmalari. Telegram xabariga buyum nomi, o‘lchami va havolasi qo‘shiladi */
-function actions(it) {
-  const url = location.origin + location.pathname + '#item=' + it.id;   // usta bossa, aynan shu buyum ochiladi
-  const msg = t('tg_msg').replace('{title}', loc(it.title)).replace('{size}', it.size)
-    .replace('{wood}', t('wood_' + it.wood)).replace('{year}', it.year).replace('{url}', url);
-  return `<a class="btn" href="tel:${esc(C.phone)}">📞 ${esc(t('call'))}</a>` +
-    `<a class="btn tg" target="_blank" rel="noopener" href="https://t.me/${esc(C.telegram)}?text=${encodeURIComponent(msg)}">✈ ${esc(t('tg'))}</a>`;
-}
+/* Tarjima. */
+const t = (key) => (window.I18N ? window.I18N.t(key) : key);
 
-/* 4) GALEREYA: "featured" (usta tanlagan) buyumlar birinchi */
-function renderGallery() {
-  const list = [...D.items].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-  $('#gallery').innerHTML = list.map(it => `<article class="card">${it.featured ? '<span class="star">★</span>' : ''}
-    <img src="images/thumbs/${esc(it.images[0])}" alt="${esc(loc(it.title))}" loading="lazy" data-id="${esc(it.id)}">
-    <div class="info"><h3>${esc(loc(it.title))}</h3><div class="meta">${esc(it.size)}, ${esc(t('wood_' + it.wood))}, ${esc(it.year)}</div>
-    <div class="price">${esc(t('price'))}</div></div><div class="btns">${actions(it)}</div></article>`).join('');
-}
-$('#gallery').onclick = e => { if (e.target.dataset.id) openLb(e.target.dataset.id); };
+/* Joriy yuklangan ma'lumotlar. */
+let DATA = { items: [], process: { photos: [], youtube: [] } };
 
-/* 5) LIGHTBOX: rasmni bossangiz zoom bo‘ladi; surib (yoki strelkalar bilan) keyingisiga o‘tiladi */
-function openLb(id, i = 0) {
-  item = D.items.find(x => x.id === id); if (!item) return;
-  slides = item.images.map(f => ({src: 'images/' + f})); if (item.youtube) slides.push({yt: item.youtube});
-  idx = i; $('#lb').hidden = false; document.body.style.overflow = 'hidden';
-  history.replaceState(null, '', '#item=' + id); show();
-}
-function show() {
-  const s = slides[idx]; $('#lbs').classList.remove('z');
-  $('#lbs').innerHTML = s.yt
-    ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(s.yt)}" allowfullscreen title="Video"></iframe>`
-    : `<img src="${esc(s.src)}" alt="${esc(loc(item.title))}">`;
-  $('#lba').innerHTML = actions(item);
-  $('#lbp').hidden = $('#lbn').hidden = slides.length < 2;
-}
-const go = d => { idx = (idx + d + slides.length) % slides.length; show(); };
-function closeLb() {
-  $('#lb').hidden = true; $('#lbs').innerHTML = ''; document.body.style.overflow = '';
-  history.replaceState(null, '', location.pathname + location.search);
-}
-$('#lbx').onclick = closeLb; $('#lbp').onclick = () => go(-1); $('#lbn').onclick = () => go(1);
-$('#lbs').onclick = e => { if (e.target.tagName === 'IMG') $('#lbs').classList.toggle('z'); };
-let x0 = 0;
-$('#lbs').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
-$('#lbs').addEventListener('touchend', e => {
-  const dx = e.changedTouches[0].clientX - x0;
-  if (Math.abs(dx) > 60 && !$('#lbs').classList.contains('z')) go(dx < 0 ? 1 : -1);
-});
-document.addEventListener('keydown', e => {
-  if ($('#lb').hidden) return;
-  if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'ArrowRight') go(1);
-});
-function openFromHash() {                      // #item=darvoza-001 havolasi bilan kirilsa, shu buyum ochiladi
-  const m = location.hash.match(/^#item=(.+)$/); if (m) openLb(decodeURIComponent(m[1]));
-}
-addEventListener('hashchange', openFromHash);
-
-/* 6) ISH JARAYONI (data/items.json ichidagi "process") va ALOQA */
-function renderProcess() {
-  const p = D.process || {};
-  $('#process').innerHTML = (p.photos || []).map(f => `<img src="images/thumbs/${esc(f)}" alt="" loading="lazy">`).join('') +
-    (p.youtube ? `<iframe class="yt" loading="lazy" allowfullscreen title="Video" src="https://www.youtube-nocookie.com/embed/${esc(p.youtube)}"></iframe>` : '');
-}
+/* ---- ALOQA bo'limi ---- */
 function renderContact() {
+  const mount = document.getElementById('contact-body');
+  if (!mount) return;
+  /* Xarita koordinatasi. */
   const q = C.lat + ',' + C.lng;
-  $('#cbtns').innerHTML = `<a class="btn" href="tel:${esc(C.phone)}">📞 ${esc(C.phoneText)}</a>` +
-    `<a class="btn tg" target="_blank" rel="noopener" href="https://t.me/${esc(C.telegram)}">✈ Telegram</a>` +
-    `<a class="btn ig" target="_blank" rel="noopener" href="https://instagram.com/${esc(C.instagram)}">Instagram</a>` +
-    `<a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${esc(q)}">${esc(t('route'))}</a>`;
-  if (!$('#map').getAttribute('src')) $('#map').src = 'https://www.google.com/maps?q=' + q + '&output=embed';
+  /* Telegram. */
+  const tg = 'https://t.me/' + encodeURIComponent(C.telegram || '');
+  /* Instagram profil + xabar (ig.me). */
+  const igProfile = 'https://instagram.com/' + encodeURIComponent(C.instagram || '');
+  const igMessage = 'https://ig.me/m/' + encodeURIComponent(C.instagram || '');
+  /* Yo'lni ochish. */
+  const routeGoogle = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q);
+  const routeYandex = 'https://yandex.com/maps/?rtext=~' + encodeURIComponent(q);
+  /* Xarita embed. */
+  const mapSrc = 'https://www.google.com/maps?q=' + encodeURIComponent(q) + '&output=embed';
+
+  /* Ma'lumotlar + tugmalar. */
+  mount.innerHTML =
+    '<ul class="contact-list">' +
+      (C.address ? '<li><strong>' + esc(t('address')) + ':</strong> ' + esc(C.address) + '</li>' : '') +
+      '<li><strong>' + esc(t('phone_label')) + ':</strong> <a href="tel:' + esc(C.phone) + '">' + esc(C.phoneText || C.phone) + '</a></li>' +
+      '<li><strong>' + esc(t('telegram_label')) + ':</strong> <a target="_blank" rel="noopener" href="' + esc(tg) + '">@' + esc(C.telegram) + '</a></li>' +
+      '<li><strong>' + esc(t('instagram_label')) + ':</strong> <a target="_blank" rel="noopener" href="' + esc(igProfile) + '">@' + esc(C.instagram) + '</a></li>' +
+      (C.workhours ? '<li><strong>' + esc(t('workhours_label')) + ':</strong> ' + esc(C.workhours) + '</li>' : '') +
+    '</ul>' +
+    '<div class="btns">' +
+      '<a class="btn" href="tel:' + esc(C.phone) + '">📞 ' + esc(t('call_btn')) + '</a>' +
+      '<a class="btn tg" target="_blank" rel="noopener" href="' + esc(tg) + '">✈️ ' + esc(t('telegram_btn')) + '</a>' +
+      /* TAHRIR: Instagram — profilga havola; bosilganda ham xabar oynasi. */
+      '<a class="btn ig" target="_blank" rel="noopener" href="' + esc(igMessage) + '">📸 ' + esc(t('instagram_btn')) + '</a>' +
+    '</div>';
+
+  /* Xarita. */
+  const map = document.getElementById('map');
+  if (map) {
+    map.setAttribute('title', t('map_title'));
+    if (map.getAttribute('src') !== mapSrc) map.setAttribute('src', mapSrc);
+  }
+  /* Yo'lni ochish tugmalari. */
+  const routes = document.getElementById('routes');
+  if (routes) {
+    routes.innerHTML =
+      '<a class="btn alt" target="_blank" rel="noopener" href="' + esc(routeGoogle) + '">' + esc(t('route')) + ' · ' + esc(t('route_google')) + '</a>' +
+      '<a class="btn alt" target="_blank" rel="noopener" href="' + esc(routeYandex) + '">' + esc(t('route')) + ' · ' + esc(t('route_yandex')) + '</a>';
+  }
 }
 
-/* 7) Ishga tushirish */
-Promise.all([fetch('i18n.json').then(r => r.json()), fetch('data/items.json').then(r => r.json())]).then(([i, d]) => {
-  T = i; D = d; $('#lang').onchange = e => setLang(e.target.value);
-  setLang(pickLang()); openFromHash();
-}).catch(e => console.error('Ma‘lumotlarni yuklab bo‘lmadi:', e));
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+/* ---- Hamma narsani chizish ---- */
+function renderAll() {
+  window.Gallery.renderGallery(DATA.items, '#gallery');
+  window.Gallery.renderProcess(DATA.process, '#process-grid');
+  renderContact();
+}
+
+/* ---- Footer yil ---- */
+function renderFooter() {
+  const year = document.getElementById('footer-year');
+  if (year) year.textContent = String(new Date().getFullYear());
+}
+
+/* ============================================================================
+ * Service Worker + «Yangilash» + «Ilovani oʻrnatish»
+ * ==========================================================================*/
+function setupServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  /* Sahifa yuklangandan keyin ro'yxatdan o'tkazish. */
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').then((reg) => {
+      /* Kutayotgan yangilanish bor bo'lsa. */
+      if (reg.waiting) showUpdateToast(reg.waiting);
+      /* Yangi versiya topilganda. */
+      reg.addEventListener('updatefound', () => {
+        const sw = reg.installing;
+        if (!sw) return;
+        sw.addEventListener('statechange', () => {
+          /* O'rnatilgan + oldin controller bo'lsa -> yangilanish. */
+          if (sw.state === 'installed' && navigator.serviceWorker.controller) showUpdateToast(sw);
+        });
+      });
+    }).catch((err) => console.warn('Service Worker ro‘yxatdan o‘tmadi:', err));
+  });
+  /* Controller almashganda sahifani yangilash. */
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (refreshing) return; refreshing = true; window.location.reload();
+  });
+  /* SW dan kelgan xabarlar. */
+  navigator.serviceWorker.addEventListener('message', (e) => {
+    if (e.data && e.data.type === 'CACHE_UPDATED') { /* kesh yangilandi */ }
+  });
+}
+
+/* «Yangilash» xabari. */
+function showUpdateToast(sw) {
+  const toast = document.getElementById('toast-update');
+  if (!toast) return;
+  toast.hidden = false;
+  const btn = document.getElementById('update-reload');
+  if (btn && !btn.__bound) {
+    btn.__bound = true;
+    btn.addEventListener('click', () => { sw.postMessage({ type: 'SKIP_WAITING' }); });
+  }
+}
+
+/* «Ilovani oʻrnatish» (A2HS) — qulay joyda, bezovta qilmasdan. */
+let deferredPrompt = null;
+function setupInstall() {
+  const toast = document.getElementById('toast-install');
+  const installBtn = document.getElementById('install-app');
+  const dismissBtn = document.getElementById('install-dismiss');
+  /* Brauzer o'rnatishni taklif qilganda. */
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();                  /* Brauzer o'zi ko'rsatmasin. */
+    deferredPrompt = e;                  /* Saqlab, keyinroq so'raymiz. */
+    if (toast) toast.hidden = false;     /* Bizning qulay tugma. */
+  });
+  /* O'rnatish tugmasi. */
+  if (installBtn) installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();             /* Brauzer dialogini ko'rsatish. */
+    await deferredPrompt.userChoice;     /* Foydalanuvchi tanlovi. */
+    deferredPrompt = null;               /* Tozalash. */
+    if (toast) toast.hidden = true;      /* Xabarni yopish. */
+  });
+  /* Yopish. */
+  if (dismissBtn) dismissBtn.addEventListener('click', () => { if (toast) toast.hidden = true; });
+  /* O'rnatilgandan keyin yashirish. */
+  window.addEventListener('appinstalled', () => { if (toast) toast.hidden = true; });
+}
+
+/* ---- Ishga tushirish ---- */
+function init() {
+  /* Galereya hodisalari. */
+  window.Gallery.bindGallery('#gallery');
+  /* Footer. */
+  renderFooter();
+  /* Ma'lumotlarni yuklash. */
+  fetch('data/items.json', { cache: 'no-cache' })
+    .then((r) => { if (!r.ok) throw new Error('items.json'); return r.json(); })
+    .then((d) => {
+      DATA = { items: d.items || [], process: d.process || { photos: [], youtube: [] } };
+      renderAll();
+      /* Tilni belgilash (saqlangan yoki qurilmadan). */
+      return window.I18N.setLang(window.I18N.pickLang());
+    })
+    .then(() => {
+      /* Chizilgandan keyin hash bo'yicha ochish. */
+      window.Gallery.openFromHash();
+    })
+    .catch((e) => console.error('Ma‘lumotlarni yuklab bo‘lmadi:', e));
+
+  /* Til o'zgarganda qayta chizish. */
+  document.addEventListener('langchange', renderAll);
+  /* Hash o'zgarganda lightbox. */
+  window.addEventListener('hashchange', () => window.Gallery.openFromHash());
+
+  /* Service Worker + o'rnatish. */
+  setupServiceWorker();
+  setupInstall();
+}
+
+/* DOM tayyor. */
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+})();

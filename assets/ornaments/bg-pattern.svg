@@ -1,0 +1,17 @@
+<!-- Fon naqshi (juda past shaffoflikda ishlatiladi) — takrorlanuvchi kichik girih katak. -->
+<!-- Boshqa rasm qoʻyish uchun shu faylni oʻz faylingiz bilan bir xil nom bilan almashtiring. -->
+<!-- Rang `currentColor` orqali boshqariladi. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <!-- Takrorlanuvchi katak -->
+    <pattern id="p" width="48" height="48" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        <rect x="8" y="8" width="14" height="14"/>
+        <rect x="8" y="8" width="14" height="14" transform="rotate(45 15 15)"/>
+        <path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/>
+        <path d="M24 24h24M24 24v24M0 24h24M24 0v24"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="48" height="48" fill="url(#p)"/>
+</svg>

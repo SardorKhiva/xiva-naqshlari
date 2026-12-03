@@ -1,0 +1,5 @@
+# robots.txt — hamma sahifa ochiq; sitemap ko'rsatilgan.
+User-agent: *
+Allow: /
+
+Sitemap: https://sardorkhiva.github.io/xiva-naqshlari/sitemap.xml

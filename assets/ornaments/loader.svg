@@ -1,0 +1,17 @@
+<!-- Yuklanish animatsiyasi: Xorazm naqshi sekin aylanadi. `prefers-reduced-motion` da animatsiya oʻchadi (CSS). -->
+<!-- Boshqa rasm qoʻyish uchun shu faylni oʻz faylingiz bilan bir xil nom bilan almashtiring. -->
+<!-- Rang `currentColor` orqali boshqariladi. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" class="loader" role="img" aria-label="Yuklanmoqda">
+  <!-- Aylanuvchi guruh -->
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <!-- Tashqi halqa -->
+    <circle cx="24" cy="24" r="18" stroke-opacity="0.25"/>
+    <!-- Naqshli sektor -->
+    <path d="M24 6a18 18 0 0 1 18 18" stroke-linecap="round">
+      <!-- SMIL: uzluksiz aylanish -->
+      <animateTransform attributeName="transform" type="rotate" from="0 24 24" to="360 24 24" dur="1s" repeatCount="indefinite"/>
+    </path>
+    <!-- Markaziy diamond -->
+    <path d="M24 18l6 6-6 6-6-6z"/>
+  </g>
+</svg>
